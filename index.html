@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CES Field Map — Unofficial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unofficial attendee field map</p>
+    <h1>CES Field Map</h1>
+    <p>Live booth worth-it votes, queue, photo and note updates from attendees.</p>
+    <p class="disclaimer">Unofficial project. Not affiliated with CES or CTA. Verify booth locations in the official CES app.</p>
+  </header>
+
+  <main>
+    <section class="card route">
+      <h2>Best Next Booth</h2>
+      <p>Pick an interest and time budget. We rank booths by votes, queue, hiring/demo tags, and recent field reports.</p>
+      <div class="controls">
+        <label>Interest
+          <select id="interest">
+            <option>AI</option><option>Mobility</option><option>Robotics</option>
+            <option>Hiring</option><option>Hidden Gem</option>
+          </select>
+        </label>
+        <label>Time
+          <select id="minutes">
+            <option value="30">30 min</option>
+            <option value="60" selected>60 min</option>
+            <option value="120">120 min</option>
+          </select>
+        </label>
+        <button id="buildRoute">Build route</button>
+      </div>
+      <ol id="routeList"></ol>
+    </section>
+
+    <section class="card">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search company, booth, hall, tag…" />
+        <select id="filter">
+          <option value="">All booths</option>
+          <option>AI</option><option>Mobility</option><option>Robotics</option>
+          <option>Hiring</option><option>Hidden Gem</option>
+        </select>
+      </div>
+      <div id="booths" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Add field update</h2>
+      <form id="updateForm">
+        <select id="updateBooth" required></select>
+        <select id="queue">
+          <option>No queue</option><option>Short queue</option>
+          <option>Long queue</option><option>Very long queue</option>
+        </select>
+        <select id="tag">
+          <option>Demo</option><option>Hiring</option><option>Hidden Gem</option>
+          <option>Photo</option><option>Note</option>
+        </select>
+        <textarea id="note" placeholder="What did you see? Demo quality, hiring, wait time…" required></textarea>
+        <label class="check"><input type="checkbox" id="consent" required /> I have permission to share this update and any photo I mention.</label>
+        <button type="submit">Post update</button>
+      </form>
+      <div id="updates"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Sohum Damani with Starlet/vector-tile inspiration.
+    <a href="https://github.com/SohumDamani/ces-field-map">GitHub</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
